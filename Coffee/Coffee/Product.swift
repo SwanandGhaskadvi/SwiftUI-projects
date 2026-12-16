@@ -9,15 +9,17 @@ import SwiftUI
 
 struct Product: View {
     var body: some View {
-        VStack{
-//            Button(action:{
-//                
-//            }){
+        Button(action:{
+            
+        }){
+            VStack{
+                
                 VStack{
                     Image("Image & Rating")
                         .resizable()
                         .scaledToFill()
                         .frame(width:140,height:128)
+                        .padding(.top,10)
                 }
                 Spacer()
                 VStack{
@@ -40,21 +42,27 @@ struct Product: View {
                             .font(.custom("Sora-SemiBold",size:18))
                             .foregroundStyle(Color.black)
                             .padding(.top,10)
-                        
-                        Image(systemName:"plus")
-                            .frame(width:32,height:32)
-                            .padding(.top,2)
-                        Spacer()
+                        Button(action:{
+                            
+                        }){
+                            Image(systemName:"plus")
+                                .frame(width:32,height:32)
+                                .foregroundStyle(Color.white)
+                                .background(Color(#colorLiteral(red: 0.822751224, green: 0.5611867905, blue: 0.3772003055, alpha: 1)))
+                                .cornerRadius(5)
+                                .padding(.top,8)
+                                .padding(.leading,40)
+                        }
                     }
                     Spacer()
                 }
-                
             }
-        .padding(.horizontal,10)
+            .padding(.horizontal,10)
             .background(Color(#colorLiteral(red: 1, green: 1, blue: 1, alpha: 1)))
             .frame(width:156,height:238)
             .cornerRadius(20)
-            .shadow(radius: 10)
+            .shadow(radius:10)
+            }
         }
     }
 

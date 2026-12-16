@@ -10,6 +10,8 @@ import SwiftUI
 struct Home: View {
     @State private var isExpanded:Double = 0
     @State private var search = "Search Coffee"
+    let categories = ["All Coffee","Machiato","Latte","Americano"]
+    @State private var selectedCategory = "All Coffee"
     var body: some View {
         
         VStack(){
@@ -99,40 +101,62 @@ struct Home: View {
         .ignoresSafeArea()
         VStack(){
             ScrollView(.horizontal,showsIndicators: false){
-                HStack(spacing:32){
-                    Button(action: {
-                        
-                    }) {
-                        Text("All Coffee")
-                            .frame(width:87,height:29)
-                            .font(.custom("Sora-SemiBold",size:14))
-                            .foregroundStyle(.white)
-                            .background(Color(#colorLiteral(red: 0.822751224, green: 0.5611867905, blue: 0.3772003055, alpha: 1)))
-                            .cornerRadius(10)
+                HStack(spacing:2){
+                    ForEach(categories,id: \.self){ category in
+                        Button(action: {
+                            withAnimation(.easeInOut(duration: 0.2)){
+                                selectedCategory = category
+                            }
+                            
+                        }) {
+                            Text(category)
+                                .frame(width:87,height:29)
+                                .font(.custom("Sora-SemiBold",size:14))
+                                .foregroundStyle(selectedCategory == category ? .white : .black)
+                                .background(selectedCategory == category ? Color(#colorLiteral(red: 0.822751224, green: 0.5611867905, blue: 0.3772003055, alpha: 1)) : .clear)
+                                .cornerRadius(10)
+                        }
                     }
-                    Button(action: {
-                        
-                    }) {
-                        Text("Machiato")
-                            .font(.custom("Sora-SemiBold",size:14))
-                            .foregroundStyle(.black)
-                            .cornerRadius(10)
-                    }
-                    Button(action: {
-                        
-                    }) {
-                        Text("Latte")
-                            .font(.custom("Sora-SemiBold",size:14))
-                            .foregroundStyle(.black)
-                            .cornerRadius(10)
-                    }
-                    Button(action: {
-                        
-                    }) {
-                        Text("American")
-                            .font(.custom("Sora-SemiBold",size:14))
-                            .foregroundStyle(.black)
-                    }
+                    
+//                        Button(action: {
+//                            withAnimation(.easeInOut(duration: 0.2)){
+//                                selectedCategory = category
+//                            }
+//                        }) {
+//                            Text(category)
+//                                .frame(width:87,height:29)
+//                                .font(.custom("Sora-SemiBold",size:14))
+//                                .foregroundStyle(selectedCategory == category ? .white : .black)
+//                                .background(selectedCategory == category ? Color(#colorLiteral(red: 0.822751224, green: 0.5611867905, blue: 0.3772003055, alpha: 1)) : .clear)
+//                                .cornerRadius(10)
+//                        }
+//
+//                        Button(action: {
+//                            withAnimation(.easeInOut(duration: 0.2)){
+//                                selectedCategory = category
+//                            }
+//                        }) {
+//                            Text(category)
+//                                .frame(width:87,height:29)
+//                                .font(.custom("Sora-SemiBold",size:14))
+//                                .foregroundStyle(selectedCategory == category ? .white : .black)
+//                                .background(selectedCategory == category ? Color(#colorLiteral(red: 0.822751224, green: 0.5611867905, blue: 0.3772003055, alpha: 1)) : .clear)
+//                                .cornerRadius(10)
+//                        }
+//                    
+//                   
+//                        Button(action: {
+//                            withAnimation(.easeInOut(duration: 0.2)){
+//                                selectedCategory = category
+//                            }
+//                        }) {
+//                            Text(category)
+//                                .frame(width:87,height:29)
+//                                .font(.custom("Sora-SemiBold",size:14))
+//                                .foregroundStyle(selectedCategory == category ? .white : .black)
+//                                .background(selectedCategory == category ? Color(#colorLiteral(red: 0.822751224, green: 0.5611867905, blue: 0.3772003055, alpha: 1)) : .clear)
+//                                .cornerRadius(10)
+//                        }
                     
                 }
             }

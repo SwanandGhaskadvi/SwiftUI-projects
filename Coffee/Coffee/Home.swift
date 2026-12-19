@@ -118,52 +118,75 @@ struct Home: View {
                         }
                     }
                     
-//                        Button(action: {
-//                            withAnimation(.easeInOut(duration: 0.2)){
-//                                selectedCategory = category
-//                            }
-//                        }) {
-//                            Text(category)
-//                                .frame(width:87,height:29)
-//                                .font(.custom("Sora-SemiBold",size:14))
-//                                .foregroundStyle(selectedCategory == category ? .white : .black)
-//                                .background(selectedCategory == category ? Color(#colorLiteral(red: 0.822751224, green: 0.5611867905, blue: 0.3772003055, alpha: 1)) : .clear)
-//                                .cornerRadius(10)
-//                        }
-//
-//                        Button(action: {
-//                            withAnimation(.easeInOut(duration: 0.2)){
-//                                selectedCategory = category
-//                            }
-//                        }) {
-//                            Text(category)
-//                                .frame(width:87,height:29)
-//                                .font(.custom("Sora-SemiBold",size:14))
-//                                .foregroundStyle(selectedCategory == category ? .white : .black)
-//                                .background(selectedCategory == category ? Color(#colorLiteral(red: 0.822751224, green: 0.5611867905, blue: 0.3772003055, alpha: 1)) : .clear)
-//                                .cornerRadius(10)
-//                        }
-//                    
-//                   
-//                        Button(action: {
-//                            withAnimation(.easeInOut(duration: 0.2)){
-//                                selectedCategory = category
-//                            }
-//                        }) {
-//                            Text(category)
-//                                .frame(width:87,height:29)
-//                                .font(.custom("Sora-SemiBold",size:14))
-//                                .foregroundStyle(selectedCategory == category ? .white : .black)
-//                                .background(selectedCategory == category ? Color(#colorLiteral(red: 0.822751224, green: 0.5611867905, blue: 0.3772003055, alpha: 1)) : .clear)
-//                                .cornerRadius(10)
-//                        }
-                    
                 }
             }
-        }
-        .padding(.horizontal,40)
-        .padding(.bottom,450)
+            ScrollView(.vertical,showsIndicators: false){
+                VStack{
+                    HStack(spacing:10){
+                        Product()
+                        Product_2()
+                    }
+                    .padding(.top,4)
+                    .frame(maxWidth: .infinity)
+                    HStack(spacing:10){
+                        Product_3()
+                        Product_4()
+                    }
+                    .padding(.top,4)
+                    .frame(maxWidth: .infinity)
+                }
+            }
+            VStack(alignment: .center){
+                    HStack(spacing: 56){
+                        Button(action:{
+                            
+                        }){
+                            Image(systemName: "house.fill")
+                                .font(.system(size: 24))
+                                .foregroundStyle(Color(#colorLiteral(red: 0.822751224, green: 0.5611867905, blue: 0.3772003055, alpha: 1)))
+                        }
+                        Button(action:{
+                            
+                        }){
+                            Image(systemName: "heart")
+                                .font(.system(size: 24))
+                                .foregroundStyle(Color(#colorLiteral(red: 0.822751224, green: 0.5611867905, blue: 0.3772003055, alpha: 1)))
+                        }
+                        Button(action:{
+                            
+                        }){
+                            Image(systemName: "handbag")
+                                .font(.system(size: 24))
+                                .foregroundStyle(Color(#colorLiteral(red: 0.822751224, green: 0.5611867905, blue: 0.3772003055, alpha: 1)))
+                        }
+                        Button(action:{
+                            
+                        }){
+                            Image(systemName: "bell.badge")
+                                .font(.system(size: 24))
+                                .foregroundStyle(Color(#colorLiteral(red: 0.822751224, green: 0.5611867905, blue: 0.3772003055, alpha: 1)))
+                        }
+                    }
+                    .frame(width:400,height:80)
+                    .background(Color(#colorLiteral(red: 1, green: 1, blue: 1, alpha: 1)))
+                    .clipShape(
+                        .rect(
+                        topLeadingRadius: 24,
+                        bottomLeadingRadius: 0,
+                        bottomTrailingRadius: 0,
+                        topTrailingRadius: 24
+                    ))
+                    .shadow(color:Color.black.opacity(0.06),radius:10)
+                }
+                .ignoresSafeArea(edges:.bottom)
+                .frame(height:47)
+            }
+        .frame(height: 490)
+        .padding(.horizontal,39)
+        .padding(.top)
+        .ignoresSafeArea()
         Spacer()
+            .background(Color(#colorLiteral(red: 0.9436392188, green: 0.9436392188, blue: 0.9436392188, alpha: 1)))
     }
 }
 

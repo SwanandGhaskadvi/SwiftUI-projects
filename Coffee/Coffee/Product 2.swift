@@ -61,7 +61,7 @@ struct Product_2: View {
             .background(Color(#colorLiteral(red: 1, green: 1, blue: 1, alpha: 1)))
             .frame(width:156,height:238)
             .cornerRadius(20)
-            .shadow(radius:10)
+            .shadow(radius:1)
             }
     }
 }

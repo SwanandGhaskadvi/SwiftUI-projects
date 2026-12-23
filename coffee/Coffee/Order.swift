@@ -48,7 +48,7 @@ struct Order: View {
             }
         }
             .frame(width:327,height:43)
-            .background(Color(#colorLiteral(red: 0.9436392188, green: 0.9436392188, blue: 0.9436392188, alpha: 1)))
+            .background(Color.white)
             .cornerRadius(12)
             .padding(.top,20)
             
@@ -237,6 +237,56 @@ struct Order: View {
                 }
                
             }
+            .padding(.top)
+            
+            VStack(spacing:20){
+                Button(action:{
+                    
+                }){
+                HStack(){
+                    Image(systemName: "wallet.bifold")
+                        .foregroundStyle(Color(#colorLiteral(red: 0.822751224, green: 0.5611867905, blue: 0.3772003055, alpha: 1)))
+                        .font(.system(size: 20))
+                    VStack{
+                        Text("Cash/Wallet")
+                            .font(.custom("Sora-SemiBold", size: 14))
+                            .foregroundStyle(.black)
+                        Text("$ 5.53")
+                            .font(.custom("Sora-SemiBold", size: 12))
+                            .foregroundStyle(Color(#colorLiteral(red: 0.822751224, green: 0.5611867905, blue: 0.3772003055, alpha: 1)))
+                            .padding(.trailing,40)
+                    }
+                    Spacer()
+                  
+                        Image(systemName: "chevron.down")
+                            .foregroundStyle(.black)
+                            .font(.system(size: 20))
+                    }
+                }
+                Button(action:{
+                    
+                }){
+                    Text("Order")
+                        .font(.custom("Sora-SemiBold", size: 16))
+                        .foregroundStyle(.white)
+                        .frame(width:327,height:56)
+                        .background(Color(#colorLiteral(red: 0.822751224, green: 0.5611867905, blue: 0.3772003055, alpha: 1)))
+                        .cornerRadius(16)
+                }
+                Spacer()
+            }
+            .padding(.top,30)
+            .padding(.horizontal,35)
+            .frame(width:400,height:165)
+            .background(.white)
+            .clipShape(
+                .rect(
+                    topLeadingRadius: 24,
+                    bottomLeadingRadius: 0,
+                    bottomTrailingRadius: 0,
+                    topTrailingRadius: 24
+                ))
+            
         }
         .padding(.horizontal,35)
         .background(Color(#colorLiteral(red: 0.9436392188, green: 0.9436392188, blue: 0.9436392188, alpha: 1)))
